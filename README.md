@@ -1,15 +1,32 @@
-# Pydantic AST Generator
+# pydantic-ast-generator
 
 [English](README.md) · [Українська](README.uk.md)
 
-[![CI](https://github.com/txltedxgod/pydantic-ast-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/pydantic-ast-generator/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+AST-backed Python schema compiler (`ast.Module` / `ClassDef` / `ast.unparse`) generating Pydantic v2 `BaseModel` source code from column maps, SQL `CREATE TABLE` DDL, and JSON Schema via **FastAPI**.
 
-Python 3.11+ AST-driven schema compiler (`ast.Module` / `ast.ClassDef` / `ast.unparse`) generating validated Pydantic v2 models from SQL `CREATE TABLE` DDL and JSON Schema definitions.
+---
 
-## Testing
+## Quick Start
+
 ```bash
+pip install -r requirements.txt
+uvicorn ast_gen.api:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
+
+## License
+
+[MIT](LICENSE)
